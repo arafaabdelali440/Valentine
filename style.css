@@ -1,0 +1,357 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* This sets your garden image as the base */
+    background: url('garden.png') no-repeat center center fixed; 
+    background-size: cover;
+    color: #4a4a4a;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Adding a slight glass-morphism effect so text is readable over the trees/flowers */
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(3px); 
+}
+
+#surpriseBtn {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#surpriseBtn:hover {
+    transform: scale(1.1);
+    background-color: #ff758f;
+}
+
+.photo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.photo-card {
+    width: 250px;
+    height: 300px;
+    background: white;
+    border: 10px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden { display: none; }
+
+#message-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+
+/* --- EXISTING STYLES (Keep these) --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff5f5;
+    color: #4a4a4a;
+    text-align: center;
+    overflow-x: hidden; /* Prevent scrolling sideways */
+}
+
+/* ... (Keep your hero, button, and gallery styles here) ... */
+.hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(rgba(255,182,193,0.3), rgba(255,182,193,0.3)); }
+#surpriseBtn { padding: 15px 30px; font-size: 1.2rem; background-color: #ff4d6d; color: white; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.3s ease; }
+#surpriseBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+.photo-grid { display: flex; justify-content: center; gap: 20px; padding: 50px; flex-wrap: wrap; }
+.photo-card { width: 250px; height: 300px; background: white; border: 10px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; }
+.hidden { display: none !important; }
+#message-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 200; }
+.message-content { background: white; padding: 40px; border-radius: 20px; }
+
+
+/* --- NEW LOCK SCREEN STYLES --- */
+
+/* Initially blurs the main website behind the lock screen */
+.blur-content {
+    filter: blur(8px);
+    pointer-events: none; /* Prevents clicking the site while locked */
+    transition: filter 1s ease;
+}
+
+#lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 245, 245, 0.95);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 350px;
+    width: 90%;
+}
+
+.bear-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #ff4d6d;
+}
+
+.speech-bubble {
+    background: #f0f0f0;
+    padding: 15px;
+    border-radius: 15px;
+    border-bottom-left-radius: 0; /* Makes it look like speech */
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    border: 1px solid #ddd;
+}
+
+.input-group input {
+    width: 70%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.input-group button {
+    padding: 10px 15px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.login-container, .message-content, .gallery h2 {
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+}
+
+.hero h1 {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #d63384; /* A nice deep pink */
+}
+
+/* Styling the Surprise Pop-up Content */
+.message-content {
+    background: #fffcfc;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border: 2px solid #ffb6c1;
+}
+
+#valentine-photo {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.romantic-note {
+    font-family: 'Georgia', serif; /* Gives it a classic, romantic feel */
+    line-height: 1.6;
+    color: #5a5a5a;
+    margin-bottom: 20px;
+}
+
+#closeBtn {
+    background-color: #ff758f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#closeBtn:hover {
+    background-color: #ff4d6d;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.gallery-header h2 {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px 30px;
+    border-radius: 30px;
+    display: inline-block;
+    color: #ff4d6d;
+    margin-top: 50px;
+}
+
+.photo-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.photo-card {
+    background: white;
+    padding: 15px;
+    padding-bottom: 40px; /* Space for the "Polaroid" look */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    max-width: 250px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Keeps faces from stretching */
+    display: block;
+}
+
+.caption {
+    margin-top: 15px;
+    font-family: 'Brush Script MT', cursive; /* Handwritten feel */
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Give them a slight messy "scattered" look */
+.photo-card:nth-child(1) { transform: rotate(-3deg); }
+.photo-card:nth-child(2) { transform: rotate(2deg); }
+.photo-card:nth-child(3) { transform: rotate(-1deg); }
+
+.photo-card:hover {
+    transform: scale(1.05) rotate(0deg); /* Straighten when hovered */
+    z-index: 10;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Container to keep input and heart aligned */
+.input-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#enterBtn {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    background-color: #ff4d6d;
+    border: none;
+    cursor: pointer;
+    transform: rotate(-45deg); /* Rotates the square to start the heart shape */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    outline: none;
+}
+
+/* Creating the rounded tops of the heart */
+#enterBtn::before,
+#enterBtn::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #ff4d6d;
+    border-radius: 50%; /* Makes them circles */
+}
+
+/* Position the circles to create the humps of the heart */
+#enterBtn::before {
+    top: -15px;
+    left: 0;
+}
+
+#enterBtn::after {
+    left: 15px;
+    top: 0;
+}
+
+/* Hover effect to make the heart "pulse" */
+#enterBtn:hover {
+    transform: rotate(-45deg) scale(1.2);
+    background-color: #ff758f;
+}
+
+#enterBtn:hover::before,
+#enterBtn:hover::after {
+    background-color: #ff758f;
+}
+
+/* Active state when she clicks it */
+#enterBtn:active {
+    transform: rotate(-45deg) scale(0.9);
+}
